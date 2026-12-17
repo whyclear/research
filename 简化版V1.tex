@@ -1,0 +1,1342 @@
+% !TeX program = pdflatex
+% Self-contained manuscript. Run pdfLaTeX three times for references and contents.
+\documentclass[reqno,twoside,11pt,english]{amsart}
+\usepackage{amsmath,amsfonts,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage{titletoc}
+\usepackage{mathtools,mathrsfs}
+\usepackage{enumitem}
+\usepackage[final,colorlinks,linkcolor=blue,anchorcolor=black,citecolor=blue]{hyperref}
+\setlist[enumerate,1]{align=right,leftmargin=2em,labelwidth=1.6em,
+ labelsep=.4em,labelindent=0pt}
+
+\voffset=-1.5cm
+\hoffset=-.5cm
+\textwidth15cm \textheight22cm \flushbottom
+\oddsidemargin=0.5cm \evensidemargin=0.5cm
+\footskip=35pt \linespread{1.10}
+\parindent=20pt
+\setcounter{MaxMatrixCols}{30}
+\allowdisplaybreaks
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\spt}{\operatorname{spt}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\weak}{\overset{*}{\rightharpoonup}}
+\newcommand{\dd}{\,dx}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\step}[2]{\par\smallskip\noindent\textbf{Step #1. #2.}\enspace}
+\setlength{\emergencystretch}{1.7em}
+\newcommand{\rank}{\operatorname{rank}}
+
+\newcommand{\Lip}{\operatorname{Lip}}
+
+\hypersetup{
+ pdftitle={The clearing-out property for the vectorial Allen-Cahn equation},
+ pdfsubject={Elliptic systems, energy bounds and exponential decay},
+ pdfauthor={Kelei Wang and Yuying Wang}}
+\title[Clearing-out for the vectorial Allen--Cahn equation]{The clearing-out property for the vectorial Allen--Cahn equation}
+\author[]{Kelei Wang and Yuying Wang}
+\address{School of Mathematics and Statistics, Wuhan University, Wuhan 430072, China}
+\email{wangkelei@whu.edu.cn}
+\address{School of Mathematics and Statistics, Wuhan University, Wuhan 430072, China}
+\email{yuyingwang@whu.edu.cn}
+\date{}
+\begin{document}
+\begin{abstract}
+We prove a clearing-out estimate for bounded solutions of the vectorial Allen--Cahn equation with finitely many nondegenerate wells in every dimension $n\ge2$. If the value of the solution at $x$ stays a fixed distance from the wells, then $E_\eps(B_R(x))\ge cR^{n-1}$ for every interior ball with $R\ge\eps$. When $R^{1-n}E_\eps(B_R)$ is small, the distance to a single well and the energy on smaller balls decay exponentially in $R/\eps$.
+\end{abstract}
+\maketitle
+\setcounter{tocdepth}{2}
+{\small
+\noindent\textbf{Keywords:} vectorial Allen--Cahn equation, clearing-out, energy growth, exponential decay.\par
+\smallskip
+\noindent\textbf{2020 Mathematics Subject Classification:} 35J47, 35B25, 35B45.\par
+\linespread{1.0}\selectfont\tableofcontents}
+\bigskip
+
+\section{Introduction}
+
+A solution of the Allen--Cahn equation can pass from one well of the potential to another in a region whose width is of order $\eps$. Suppose that we find a point in this region by looking only at the value of the solution there. We want to estimate the energy in a ball of radius $R$ around this point. For a flat transition this energy is of order $R^{n-1}$ when $R$ is large compared with $\eps$. We prove the corresponding lower bound for every bounded solution of the system. We allow any number of components and any finite number of nondegenerate wells.
+
+\subsection{The clearing-out estimate.}
+We work in an open set $\Omega\subset\R^n$, $n\ge2$. For $\eps>0$ we consider classical solutions $u_\eps:\Omega\to\R^m$, $m\ge1$, of
+\begin{equation}\label{ac}
+ -\eps^2\Delta u_\eps+\nabla W(u_\eps)=0\qquad\text{in }\Omega .
+\end{equation}
+We make two assumptions on the potential.
+\begin{itemize}
+\item[(H1)] The function $W\in C^2(\R^m)$ is nonnegative.
+\item[(H2)] The set $\Sigma=W^{-1}(0)=\{a_1,\ldots,a_N\}$ is finite and nonempty.
+The Hessian $D^2W(a_i)$ is positive definite at each well.
+\end{itemize}
+The energy density and the energy on $U\subset\Omega$ are
+\begin{equation}\label{ene}
+ e_\eps(u)=\frac{\eps}{2}|Du|^2+\frac{W(u)}{\eps},
+ \qquad E_\eps(u;U)=\int_U e_\eps(u)\,dx .
+\end{equation}
+We omit the map from this notation when it is clear from the context. The matrix $Du$ has $m$ rows. We use the Euclidean norm for vectors, the Hilbert--Schmidt norm for matrices and $\|\cdot\|_{\op}$ for the operator norm. Thus $A:B=\tr(A^tB)$. We set $d=n-1$ and denote the volume of the unit ball in $\R^k$ by $\omega_k$.
+
+A flat layer explains the power $d$ in the energy bound. We take a ball centered at the origin and a locally absolutely continuous curve $p:\R\to\R^m$ with finite one-dimensional energy. The map $u_\eps(x)=p(x_n/\eps)$ satisfies
+\[
+ E_\eps(u_\eps;B_R)=
+ \omega_d\int_{-R/\eps}^{R/\eps}
+ (R^2-\eps^2 t^2)^{d/2}
+ \left(\tfrac12|p'(t)|^2+W(p(t))\right)\,dt .
+\]
+For fixed $R$, the energy divided by $\omega_d R^d$ tends to the energy of the curve. This simple calculation suggests the quantity we should control even when the layers bend or meet. For a ball $B_R=B_R(x_0)\subset\Omega$ we set
+\[
+ \Theta_\eps(x_0,R)=R^{1-n}E_\eps(B_R),\qquad
+ \Theta_R=\Theta_\eps(x_0,R),\qquad \tau=\eps/R .
+\]
+
+For a fixed $b>0$, we call $x$ a transition point if $\dist(u_\eps(x),\Sigma)\ge b$. This condition involves only the value at $x$. In particular, the definition makes sense even if the solution returns to the same well on the two sides of a layer.
+
+By (H2) we can choose $b_*>0$ and $0<\lambda_0\le\Lambda_0$ so that the closed balls $\overline B_{2b_*}(a_i)$ are pairwise disjoint and
+\begin{equation}\label{hess}
+ \lambda_0 I_m\le D^2W(z)\le\Lambda_0 I_m
+ \qquad (|z-a_i|\le2b_*,\ 1\le i\le N).
+\end{equation}
+The next theorem excludes transition points from the inner half of a ball when $\Theta_R$ is small. The threshold depends on the distance we prescribe and is uniform for $0<\eps\le R$. Since the inner ball is connected, the same well works throughout that ball.
+
+\begin{theorem}\label{main}
+Suppose that $u_\eps$ solves \eqref{ac} in $B_R=B_R(x_0)$, $|u_\eps|\le M$ and $0<\eps\le R$. For each $0<b\le b_*$ there exists $\eta(b)>0$, depending only on $n,m,W,M,b$, such that
+\begin{equation}\label{goal}
+ \Theta_R\le\eta(b)\quad\Longrightarrow\quad
+ \min_{a\in\Sigma}\sup_{B_{R/2}}|u_\eps-a|<b .
+\end{equation}
+\end{theorem}
+
+In particular, if $\dist(u_\eps(x_0),\Sigma)\ge b$, then
+\[
+ E_\eps(B_R(x_0))>\eta(b) R^{n-1}.
+\]
+This estimate concerns the sum of the two terms in \eqref{ene}. Our assumptions concern the equation and the bound on the solution. They allow variations with compact support that decrease the energy.
+
+Once the solution stays near one well, we can estimate the distance to that well in terms of the energy on the larger ball. The factor $\tau^{1/2}$ below comes from the potential term in \eqref{ene}. The same argument bounds the energy on a smaller ball by a factor of order $\tau^2$ times the original energy. We obtain exponential decay by applying the energy estimate on successive balls.
+
+\begin{corollary}\label{quant}
+Under the assumptions of Theorem~\ref{main}, there are $\eta_0,c,C>0$ depending only on $n,m,W,M$ such that, if $\Theta_R\le\eta_0$, there exists $a\in\Sigma$ for which
+\begin{equation}\label{power}
+ \sup_{B_{3R/4}}|u_\eps-a|\le C(\tau\Theta_R)^{1/2},\qquad
+ E_\eps(B_{5R/8})\le C\tau^2 E_\eps(B_R).
+\end{equation}
+For the same well we also have
+\begin{equation}\label{qexp}
+ \begin{aligned}
+  \sup_{B_{3R/4}}|u_\eps-a|&\le C(\tau\Theta_R)^{1/2}e^{-c/\tau},\\
+  E_\eps(B_{5R/8})&\le Ce^{-c/\tau}E_\eps(B_R).
+ \end{aligned}
+\end{equation}
+\end{corollary}
+
+In dimension two, Bethuel \cite[Theorem~1.11]{B} proved a clearing-out theorem for the system on the unit disk. Under his assumptions, if $0<\eps\le1$ and $E=E_\eps(B_1)$ is small, he obtained
+\[
+ \sup_{B_{3/4}}|u_\eps-a|\le CE^{1/6},\qquad E_\eps(B_{5/8})\le C\eps E.
+\]
+For comparison, \eqref{power} bounds the same quantities by $C(\eps E)^{1/2}$ and $C\eps^2 E$, respectively. Corollary~\ref{growthW} explains how the growth assumption at infinity in \cite[(1.4)]{B} allows us to drop the prescribed bound $M$. Dai, Fu, Wang and Wang \cite{DFWW} studied the planar problem up to a boundary with homogeneous Neumann data. The estimates here are interior estimates.
+
+Another consequence concerns a bounded nonconstant solution $U$ of $\Delta U=\nabla W(U)$ in $\R^n$. Since $\Sigma$ is finite, we can find $z$ with $U(z)\notin\Sigma$. Applying the theorem at $z$ shows that for all sufficiently large $R$,
+\[
+ E_1(U;B_R(0))\ge c(U)R^{n-1}.
+\]
+For vector-valued solutions, Sourdis \cite[Theorem~1.1]{Sou} proved under his hypotheses that the energy divided by $R^{n-2}(\log R)^k$ tends to infinity for each $k>0$. The exponent $n-1$ in our bound is sharp. For instance, $U(x)=\tanh x_n$ solves the scalar equation with $W(s)=(1-s^2)^2/2$, and the flat layer calculation above applies to this solution.
+
+\subsection{The energy on different scales.}
+The power $n-1$ also appears in the variational theory of phase transitions. Modica \cite{MI} and Sternberg \cite{Ste} related scalar minimization problems to the area of the limiting interface. Baldo \cite{Bal} treated mixtures with several wells, where the energy per unit area depends on the pair of phases. One-dimensional connections describe the cost of going from one well to another. We refer to Zuniga and Sternberg \cite{ZS} and Monteil and Santambrogio \cite{MonSan} for the existence of such connections. Alikakos, Betel\'u and Chen \cite{ABC} exhibited explicit solutions for which the end states alone fail to determine the energy of a connection.
+
+Several layers may meet in the same ball. Bronsard, Gui and Schatzman \cite{BGS} constructed a three-layered minimizer for a symmetric potential in the plane. Alikakos and Geng \cite{AG} and Sandier and Sternberg \cite{SS} studied triple junctions without imposing symmetry. Geng \cite{Geng} obtained rigidity results for a planar triple junction, and Adimurthi and Sternberg \cite{AS} constructed local minimizers with a quadruple junction in dimension three. The lower bound in Theorem~\ref{main} applies at a junction just as it does along a single layer. In both cases it suffices to know the value of the solution at one point.
+
+For minimizers, one can compare the solution with a map that agrees with a well on a smaller ball. Density estimates of Caffarelli and C\'ordoba \cite{CC} in the scalar case and of Alikakos and Fusco \cite{AF} in the vector case use this freedom to change the map. In the scalar case, Savin \cite{Sav} proved regularity of flat level sets for minimizers. Hutchinson and Tonegawa \cite{HT} studied the concentration of energy for scalar critical points. Tonegawa \cite{TS} and Tonegawa and Wickramasekera \cite{TW} studied the additional conclusions that follow from stability.
+
+For a bounded solution of the system we can still vary the domain. The calculation of Alikakos \cite[Section~2]{Alik} applies locally to any number of components. With $E(r)=E_\eps(B_r)$, it yields
+\[
+ \frac{d}{dr}\big(r^{2-n}E(r)\big)
+ =\eps r^{2-n}\int_{\partial B_r}|\partial_\nu u_\eps|^2\,d\HH^{n-1}
+ +2r^{1-n}\int_{B_r}\frac{W(u_\eps)}{\eps}\,dx\ge0 .
+\]
+At a transition point the interior gradient estimate yields $E(\eps)\ge c\eps^{n-1}$. The preceding formula therefore implies
+\[
+ \frac{E(R)}{R^{n-1}}\ge
+ \frac{\eps}{R}\frac{E(\eps)}{\eps^{n-1}}\ge c\frac{\eps}{R}.
+\]
+This last quantity tends to zero with $\eps/R$. If we use the power $n-1$ from the start, the same calculation leads to
+\[
+ \frac{d}{dr}\big(r^{1-n}E(r)\big)
+ =\eps r^{1-n}\int_{\partial B_r}|\partial_\nu u_\eps|^2\,d\HH^{n-1}
+ +r^{-n}\int_{B_r}\left(\frac{W(u_\eps)}{\eps}
+                     -\frac{\eps}{2}|Du_\eps|^2\right)\,dx.
+\]
+The integrand in the last term is nonnegative when the Modica inequality holds. Modica \cite[Theorem~II]{MG} proved this inequality for bounded entire scalar solutions under his hypotheses. In the scalar setting Wang \cite[Lemma~B.5]{W} used the gradient bound and an energy upper bound to obtain a lower bound of order $r^{n-1}$ for the gradient energy alone at a transition. For systems, Smyrnelis \cite[Section~2]{Smy} constructed a periodic solution with a double-well potential on $\R^2$ that violates the gradient bound.
+
+\subsection{Outline of the proof.}
+The radial calculation uses only a small part of the information in the stress tensor
+\[
+ T_\eps=e_\eps I_n-\eps(Du_\eps)^tDu_\eps,\qquad \Div T_\eps=0.
+\]
+We use the remaining components to rule out a loss of energy between the scale $\eps$ and the radius of the ball. We describe the argument here since two different limits of the same tensor enter the proof.
+
+Suppose that the conclusion fails. In Section~\ref{select} we choose a ball centered at a transition point on which the energy ratio $Q_j$ tends to zero. We rescale this ball to $B_1$ and divide its energy and stress by $Q_j$. The normalized energy $\mu_j$ has mass one, and the selection ensures that
+\[
+ \mu_j(B_s(y))\ge \tfrac12 s^d
+\]
+at all nearby transition points $y$ and all scales between the new $\eps_j$ and $1/4$. This estimate compares the energy on smaller balls with an energy ratio that tends to zero. It is this relative estimate that we can obtain before proving \eqref{goal}.
+
+The normalized stresses converge along a subsequence to a matrix measure $A\mu$, where $\mu$ is the limit of $\mu_j$. Near the wells the equation bounds the energy in terms of the potential energy. As a result, the sum of any two eigenvalues of $A$ is bounded below by a positive constant. We show in Section~\ref{kernel} that $A$ has a kernel at $\mu$-almost every point. Indeed, invertibility at a point of differentiation would force a suitable rescaling of $\mu$ to converge to a constant multiple of volume measure. The lower bound on balls allows us to select the radii so that this is impossible. It follows that $A$ is positive semidefinite and has rank $n-1$.
+
+We now fix a ball and a direction $e_n$ in which the limiting stress has small integral on this ball. In Section~\ref{project} we project the energy and the stress onto $e_n^\perp$. We average in this plane at a radius that depends on the point. The averaged energy $F_j$ has a fixed amount of mass on a set of small volume. The average $H_j$ of the normal stress has small signed integral, but cancellation could still leave a large integral of $|H_j|$. To control its negative part we divide a thin cylinder into layers of height comparable to its radius. Only a bounded number of these layers meet the transition set. Rescaling any one of them brings us back to the rank argument, now with a kernel that may point in a different direction. Positivity in every direction suffices for this second use of the argument.
+
+In Section~\ref{poisson} we solve $\Delta v_j=F_j$ on $\R^d$ and use an average of $\nabla v_j$ to test the projected stress. The identity
+\[
+ \|D^2v_j\|_{L^2(\R^d)}=\|F_j\|_{L^2(\R^d)}
+\]
+allows us to control the error from differentiating the radius of the average. We obtain an upper bound for the mass on the small set which contradicts the choice of the ball. Section~\ref{conseq} derives \eqref{power} and \eqref{qexp}, the growth bound for entire solutions and the convergence of transition sets in Corollary~\ref{limit}.
+
+\section{Conservation of stress and selection of balls}\label{select}
+We begin the proof of Theorem~\ref{main}. The first step is to express the conclusion in terms of points where the solution stays away from every well. For fixed $M$ and $0<b\le b_*$, we set $b_0=b/4$ and define the transition set by
+\begin{equation}\label{trans}
+ D_\eps=\{x\in\Omega:\dist(u_\eps(x),\Sigma)\ge b_0\}.
+\end{equation}
+If $D_\eps\cap B_{R/2}(x_0)=\varnothing$, then $u_\eps(B_{R/2}(x_0))$ lies in the union of the disjoint balls $B_{b_0}(a_i)$. Since the image is connected, it lies in a single ball. Every value on the inner ball is therefore within $b_0$ of the same well, and $b_0<b$. Thus we need only exclude transition points from $B_{R/2}(x_0)$ when the energy ratio is small.
+
+We will compare balls of different radii. Throughout this proof $B_r$ denotes the ball centered at the origin unless we specify its center. Under the change of variables $v(X)=u_\eps(x+sX)$, the parameter becomes $\eps'=\eps/s$. Indeed, we have
+\[
+ Dv(X)=sDu_\eps(x+sX),\qquad
+ (\eps')^2\Delta v(X)=\eps^2\Delta u_\eps(x+sX)=\nabla W(v(X)).
+\]
+For $z=x+sX$ we have $dX=s^{-n}\,dz$. Both energy terms scale in the same way, so
+\begin{equation}\label{scale}
+ \begin{aligned}
+ e_{\eps'}(v)(X)
+ &=\frac{\eps}{2s}s^2|Du_\eps(z)|^2+\frac{s}{\eps}W(u_\eps(z))
+   =s\,e_\eps(u_\eps)(z),\\
+ E_{\eps'}(v;U)&=s^{-d}E_\eps(u_\eps;x+sU).
+ \end{aligned}
+\end{equation}
+
+We next recall the stress identity of Alikakos \cite[Section~2]{Alik}. We use the opposite sign for the stress and include the factor $\eps$ from \eqref{ene}. Thus our stress tensor is
+\[
+ T_\eps=e_\eps I_n-\eps(Du_\eps)^t Du_\eps .
+\]
+We use $(DX)_{ab}=\partial_bX_a$ and take the divergence of each row. The computation in \cite[(2.2)]{Alik} is local and uses only inner products of target vectors, so it applies to every target dimension $m$. With $u=u_\eps$, we have
+\[
+ \Div T_\eps=(Du)^t\big(\eps^{-1}\nabla W(u)-\eps\Delta u\big)=0.
+\]
+In weak form, this conservation law reads
+\begin{equation}\label{inner}
+ \int_\Omega T_\eps:DX\dd=0\qquad (X\in C_c^1(\Omega;\R^n)).
+\end{equation}
+For every unit vector $\xi$ we have $0\le\eps|Du\,\xi|^2\le\eps|Du|^2\le2e_\eps$. In particular,
+\begin{equation}\label{bound}
+ -e_\eps I_n\le T_\eps\le e_\eps I_n,\qquad
+ \tr T_\eps=ne_\eps-\eps|Du|^2=(n-2)e_\eps+2W(u)/\eps .
+\end{equation}
+
+
+We first estimate the energy near a single transition point. The equation bounds the gradient by a constant times $\eps^{-1}$ on a smaller ball. The solution therefore stays away from the wells on a ball of radius comparable to $\eps$. On this ball the potential energy alone provides the lower bound we need.
+\begin{lemma}\label{microlem}
+Suppose that $B_{\eps/2}(x)\subset\Omega$ and $|u_\eps|\le M$ there. Then for some $C_0=C_0(n,m,W,M)>0$ we have
+\begin{equation}\label{grad}
+ \sup_{B_{\eps/4}(x)}|Du_\eps|\le C_0/\eps .
+\end{equation}
+If $x\in D_\eps$, we also have, for some $c_0=c_0(n,m,W,M,b)>0$,
+\begin{equation}\label{micro}
+ E_\eps(B_{\eps/4}(x))\ge c_0\eps^d .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $v(X)=u_\eps(x+\eps X)$ we have $\Delta v=\nabla W(v)$ in $B_{1/2}$. We apply the interior gradient estimate for Poisson's equation \cite[Theorem~3.9]{GT} to each component. Since $|v|\le M$, we obtain
+\[
+ \sup_{B_{1/4}}|Dv|\le C(n,m)\Big(M+\max_{|z|\le M}|\nabla W(z)|\Big).
+\]
+The identity $Dv(X)=\eps Du_\eps(x+\eps X)$ proves \eqref{grad}.
+
+For $x\in D_\eps$ we take $c=\min\{1/8,b_0/(2(C_0+1))\}$. Since distance to $\Sigma$ is $1$-Lipschitz, for $z\in B_{c\eps}(x)$ we have
+\[
+ \dist(u_\eps(z),\Sigma)\ge b_0-|u_\eps(z)-u_\eps(x)|
+ \ge b_0-C_0|z-x|/\eps\ge b_0/2 .
+\]
+The compact set $\{|q|\le M,\ \dist(q,\Sigma)\ge b_0/2\}$ contains $u_\eps(x)$ and is disjoint from the wells. Hence $W$ has a positive minimum $w_0$ there. With $\omega_n=|B_1|$ we obtain
+\[
+ E_\eps(B_{\eps/4}(x))\ge\frac{1}{\eps}\int_{B_{c\eps}(x)}W(u_\eps)\dd
+ \ge w_0\omega_n c^n\eps^{n-1}.\qedhere
+\]
+\end{proof}
+
+The estimate \eqref{micro} suffices for selecting a ball. Starting from a small energy ratio, we move to a smaller ball if the ratio there drops by a factor of two. We keep the radius at least as large as the parameter in the equation. This leaves us with a positive lower bound for the ratio on nearby balls relative to the ratio on the last ball.
+
+We argue by contradiction. If Theorem~\ref{main} fails for fixed $n,m,W,M,b$, we can take $\eta=1/j$ and rescale the resulting solutions to $B_1$ by \eqref{scale}. We denote these maps and parameters by $\hat u_j,\hat\eps_j$, the transition sets by $\widehat D_j$, and the energies by $\widehat E_j(U)=E_{\hat\eps_j}(\hat u_j;U)$. We then have
+\[
+ 0<\hat\eps_j\le1,\qquad |\hat u_j|\le M,\qquad
+ \widehat E_j(B_1)\le j^{-1},\qquad
+ \widehat D_j\cap B_{1/2}\ne\varnothing .
+\]
+The last assertion follows from the connectedness argument at the beginning of this section. For $x\in\widehat D_j\cap B_{1/2}$ the ball $B_{\hat\eps_j/2}(x)$ lies in $B_1$, so $c_0\hat\eps_j^d\le j^{-1}$. Since $d\ge1$, we have $\hat\eps_j\to0$. We discard finitely many terms so that $\hat\eps_j\le1/4$.
+
+For each $j$ we start with a point $x\in\widehat D_j\cap B_{1/2}$ and radius $R=1/4$. At each step we use the ratio $\Theta_j(x,R)=R^{-d}\widehat E_j(B_R(x))$. If we can find a point $y$ and radius $s$ with
+\begin{equation}\label{stop}
+ \begin{gathered}
+ y\in\widehat D_j\cap B_{R/2}(x),\quad
+ \hat\eps_j\le s\le R/4,\quad
+ \Theta_j(y,s)<\tfrac12\Theta_j(x,R),
+ \end{gathered}
+\end{equation}
+we replace $B_R(x)$ by $B_s(y)$. For $z\in B_s(y)$, $|z-x|\le|z-y|+|y-x|<3R/4$, so the new closed ball is inside the old ball. After $k$ replacements the radius is at most $4^{-(k+1)}$ and at least $\hat\eps_j>0$. Thus the process stops in finitely many steps.
+
+We denote the last ball by $B_{R_j}(x_j)$ and set
+\[
+ u_j(X)=\hat u_j(x_j+R_jX),\quad
+ \eps_j=\hat\eps_j/R_j,\quad Q_j=E_{\eps_j}(u_j;B_1)=\Theta_j(x_j,R_j).
+\]
+Each replacement reduces the ratio by at least half. Since the final center is a transition point and $\eps_j\le1$, we can apply \eqref{micro} to $u_j$. Thus
+\[
+ 0<c_0\eps_j^d\le Q_j\le4^d\widehat E_j(B_1)\to0,\qquad\eps_j\to0 .
+\]
+In Sections~\ref{select}--\ref{poisson} we divide the energy and stress measures by $Q_j$. We use the same factor for the potential energy and the matrix of inner products of the derivatives. More precisely, we set
+\begin{equation}\label{normm}
+ \begin{aligned}
+ d\mu_j&=Q_j^{-1}e_{\eps_j}(u_j)\dd,&
+ dV_j&=\frac{W(u_j)}{Q_j\eps_j}\dd,\\
+ dG_j&=\frac{\eps_j}{Q_j}(Du_j)^t Du_j\dd,&
+ T_j&=I_n\mu_j-G_j .
+ \end{aligned}
+\end{equation}
+We use $D_j$ for the transition set of $u_j$. For $y\in D_j\cap B_{1/2}$ and $\eps_j\le a\le1/4$, the point $x_j+R_jy$ and radius $R_ja$ meet the first two conditions in \eqref{stop}. Since the procedure has stopped, the third condition fails. Thus
+\[
+ a^{-d}\mu_j(B_a(y))
+ =\frac{\Theta_j(x_j+R_jy,R_ja)}{Q_j}\ge\frac12 .
+\]
+In particular, the normalized energy satisfies
+\begin{equation}\label{lower}
+ \begin{gathered}
+ \mu_j(B_1)=1,\qquad 0\in D_j,\qquad
+ \mu_j(B_a(y))\ge\tfrac12 a^d\\
+ (y\in D_j\cap B_{1/2},\quad\eps_j\le a\le1/4).
+ \end{gathered}
+\end{equation}
+For the original energy the coefficient in this lower bound is $Q_j/2$, which tends to zero. The point of \eqref{lower} is that the normalized measures keep mass near every transition point. From \eqref{inner} and \eqref{bound} we also have
+\begin{equation}\label{traces}
+ \begin{gathered}
+ 0\le V_j\le\mu_j,\qquad G_j\ge0,\qquad
+ \tr G_j=2(\mu_j-V_j),\\
+ -I_n\mu_j\le T_j\le I_n\mu_j,\qquad\Div T_j=0 .
+ \end{gathered}
+\end{equation}
+Here a matrix inequality means the corresponding inequality of scalar measures after we evaluate both quadratic forms on the same fixed vector. At later stages we rescale the solutions about points $z_j$ by factors $s_j$. By \eqref{scale}, all four measures transform according to the same rule,
+\begin{equation}\label{rescale}
+ \eps_j\mapsto\eps_j/s_j,\qquad
+ \nu_j(U)\mapsto s_j^{-d}\nu_j(z_j+s_jU)
+ \quad(\nu_j=\mu_j,V_j,G_j,T_j).
+\end{equation}
+We keep the same denominator $Q_j$, so \eqref{traces} still holds. The mass of the unit ball may change.
+
+
+We allow any positive denominator $Q_j$ in \eqref{normm} and any domain where $|u_j|\le M$. Near each well, strict convexity bounds the energy by a multiple of the Laplacian of the squared distance. We combine these squared distances into a single smooth function on the target. The terms from the cutoffs occur only on the transition set and can be bounded by the potential energy there. We need both smooth and Lipschitz tests, since the averaging radius in Section~\ref{project} is only Lipschitz.
+\begin{lemma}\label{near}
+There are constants $C_2\ge2$ and $C>0$ depending only on $n,m,W,M,b$ with the following properties. For each nonnegative test function $\phi\in C_c^2$ supported at distance at least $\eps_j$ from the boundary of the domain of $u_j$, we have
+\begin{equation}\label{well}
+ \int\phi\,d\mu_j\le C_2\int_{D_j}\phi\,dV_j
+       +C\eps_j^2\int |D^2\phi|\,d\mu_j .
+\end{equation}
+For a nonnegative compactly supported Lipschitz function $\phi$ with the same support condition we have
+\begin{equation}\label{lip}
+ \int\phi\,d\mu_j\le C_2\int_{D_j}\phi\,dV_j
+       +C\eps_j\int |D\phi|\,d\mu_j .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $h=z-a_i$ with $|h|\le 2b_*$, Taylor's formula at $a_i$ and \eqref{hess} imply
+\begin{equation}\label{taylor}
+ \tfrac{\lambda_0}2|h|^2\le W(z)\le\tfrac{\Lambda_0}2|h|^2,\qquad
+ h\cdot\nabla W(z)\ge\lambda_0 |h|^2\ge(2\lambda_0/\Lambda_0)W(z).
+\end{equation}
+For each $i$ we choose $0\le\xi_i\le1$ in $C_c^\infty(B_{2b_0}(a_i))$ with $\xi_i=1$ on $B_{b_0}(a_i)$. We set
+\[
+ F(z)=\sum_{i=1}^N \xi_i(z)|z-a_i|^2 .
+\]
+On the inner balls we use \eqref{taylor}. Outside these balls and for $|z|\le M$, the potential has a positive lower bound and $F$ has bounded first derivatives. Thus
+\begin{equation}\label{Fbound}
+ 0\le F(z)\le CW(z),\qquad |\nabla F(z)|\le C\sqrt{W(z)}
+ \qquad(|z|\le M).
+\end{equation}
+
+For brevity we take $\eps=\eps_j$ and $u=u_j$. The chain rule and \eqref{ac} yield
+\begin{equation}\label{chain}
+ \eps\Delta F(u)=\eps\sum_{a=1}^n D^2F(u)[\partial_a u,\partial_a u]
+       +\eps^{-1}\nabla F(u)\cdot\nabla W(u).
+\end{equation}
+Outside $D_j$ we have $F(u)=|u-a_i|^2$ for some $i$, so
+\[
+ \eps\Delta F(u)\ge2\eps|Du|^2+
+       \frac{4\lambda_0}{\Lambda_0}\frac{W(u)}{\eps}.
+\]
+With $C_1=\max\{1/4,\Lambda_0/(4\lambda_0)\}$ we obtain $e_\eps\le C_1\eps\Delta F(u)$. On $D_j\cap\spt\phi$, we use the lower bound $W(u)\ge w_0>0$ as in Lemma~\ref{microlem}. The distance of $\spt\phi$ from the boundary allows us to apply \eqref{grad} at every such point. Together with \eqref{chain}, these bounds imply
+\[
+ e_\eps-C_1\eps\Delta F(u)\le
+ C\big(\eps|Du|^2+\eps^{-1}\big)\le C/\eps
+ \le(C/w_0)W(u)/\eps .
+\]
+We can therefore choose $C_2\ge2$ so that throughout $\spt\phi$ we have
+\begin{equation}\label{point}
+ e_\eps\le C_1\eps\Delta F(u)+C_2\ind_{D_j}W(u)/\eps .
+\end{equation}
+We multiply \eqref{point} by $\phi/Q_j$ and integrate. For $\phi\in C_c^2$ we integrate by parts twice and use \eqref{Fbound} to obtain
+\[
+ \begin{aligned}
+ \frac{\eps}{Q_j}\left|\int\phi\,\Delta F(u)\dd\right|
+ &=\frac{\eps}{Q_j}\left|\int F(u)\Delta\phi\dd\right|\\
+ &\le\frac{C\eps}{Q_j}\int W(u)|D^2\phi|\dd
+  =C\eps^2\int |D^2\phi|\,dV_j .
+ \end{aligned}
+\]
+Since $V_j\le\mu_j$, this proves \eqref{well}. For a Lipschitz test function we first observe that
+\[
+ 2\sqrt{W(u)}\,|Du|
+ \le\eps|Du|^2+W(u)/\eps\le2e_\eps,\qquad
+ |D_xF(u)|\le C\sqrt{W(u)}\,|Du|\le Ce_\eps .
+\]
+We now integrate by parts once and use the weak derivative of $\phi$ to obtain
+\[
+ \frac{\eps}{Q_j}\left|\int\phi\,\Delta F(u)\dd\right|
+ =\frac{\eps}{Q_j}\left|\int D\phi\cdot D_xF(u)\dd\right|
+ \le C\eps\int |D\phi|\,d\mu_j .
+\]
+This proves \eqref{lip}. Both estimates use the same normalization on the two sides, which makes the constants independent of $Q_j$.
+\end{proof}
+
+
+
+\section{The kernel of the limiting stress}\label{kernel}
+
+We will rescale a second time in cylinders whose radii tend to zero. It is convenient to treat both limits at once. Throughout this section, $u_j$ solves \eqref{ac} with $\eps=\eps_j\to0$ and $|u_j|\le M$. The domains may vary with $j$, provided they contain each compact subset of an open set $U$ for all large $j$. We use \eqref{trans} for $D_j$ and \eqref{normm} for the measures, with $Q_j>0$ arbitrary.
+
+The general theory of measures satisfying linear differential equations relates the rank of a matrix measure to the dimension of the sets on which it is concentrated. We refer to De Philippis and Rindler \cite{DPR} and Arroyo-Rabasa, De Philippis, Hirsch and Rindler \cite{A}. Here we need only a kernel vector at almost every point. The lower bound on balls leads to a short proof by differentiation of measures.
+
+We assume that $\mu_j$ are locally bounded in $U$ and that for each compact $K\subset U$ there are $c_K,s_K>0$ such that, for all large $j$,
+\begin{equation}\label{local}
+ \mu_j(B_s(y))\ge c_Ks^d\qquad
+ (y\in D_j\cap K,\quad \eps_j\le s\le s_K).
+\end{equation}
+We may always decrease $s_K$ so that the balls have closure in $U$. By \eqref{traces}, after passage to a subsequence, we have
+\[
+ \mu_j\weak\mu,\qquad V_j\weak V,\qquad G_j\weak G,\qquad T_j\weak T
+ \quad\text{in } U .
+\]
+We use weak convergence against continuous functions of compact support. For matrix measures this means convergence of every entry.
+
+The lower bound \eqref{local} concerns points where $u_j$ stays away from the wells. We first transfer this bound to the support of $\mu$. We then use the divergence of the stress to exclude full rank at almost every point. The estimate near the wells controls the remaining eigenvalues.
+
+\begin{lemma}\label{ranklem}
+Under the preceding assumptions we have $T=A\mu$ with $A$ symmetric. If $\kappa=1/C_2$, where $C_2$ is the constant in Lemma~\ref{near}, then for $\mu$-almost every $x$,
+\begin{equation}\label{sign}
+ \rank A(x)=d,\qquad 0\le A(x)\le I_n,\qquad
+ w^tA(x)w\ge 2\kappa|w|^2
+ \quad\text{for } w\perp\ker A(x).
+\end{equation}
+\end{lemma}
+\begin{proof}
+\step{1}{Lower bounds at points of the support}
+For a fixed nonnegative $\phi\in C_c^\infty(U)$ the last term of \eqref{well} tends to zero. In particular, $\mu\le C_2V$. Moreover, if a ball compactly contained in $U$ misses $D_j$ along a subsequence, then \eqref{well} with tests in that ball shows that its $\mu$-measure is zero.
+
+Let $x\in\spt\mu$. We take a compact neighborhood $K$ of $x$ in $U$. For every sufficiently small $s>0$ and every large $j$ we can find $y_j\in B_{s/4}(x)\cap D_j$. We take $s$ small enough that $B_s(x)\subset K$ and $s/4\le s_K$. Since $\eps_j\le s/4$ for large $j$, we have
+\begin{equation}\label{massx}
+ \mu(B_s(x))\ge\mu(\overline B_{s/2}(x))
+ \ge\limsup_j\mu_j(\overline B_{s/2}(x))
+ \ge c_K(s/4)^d .
+\end{equation}
+Here we used the closed ball to pass the lower bound to the limit.
+
+\step{2}{A bound for pairs of directions}
+From \eqref{traces} we have $G=B\mu$ for a symmetric matrix $B\ge0$ and
+\[
+ T=A\mu,\qquad A=I_n-B,\qquad
+ \tr B=2-2\frac{dV}{d\mu}\le 2-2\kappa,\qquad \Div(A\mu)=0 .
+\]
+At every point where these matrix inequalities hold, any two orthonormal vectors $v,w$ satisfy
+\begin{equation}\label{pair}
+ v^tAv+w^tAw=2-v^tBv-w^tBw\ge2-\tr B\ge2\kappa.
+\end{equation}
+Thus the kernel has dimension at most one. It remains to prove that the kernel contains a unit vector.
+
+\step{3}{A choice of radii}
+We take $x\in\spt\mu$ where \eqref{pair} holds and $A$ has a Lebesgue value with respect to $\mu$. The differentiation theorem for Radon measures \cite[Chapter~2]{Mattila} ensures these properties at $\mu$-almost every point. For every fixed $a>1$ there are arbitrarily small $s>0$ such that
+\begin{equation}\label{dbl}
+ \mu(B_{as}(x))\le a^{n-1/2}\mu(B_s(x)).
+\end{equation}
+Indeed, if the opposite strict inequality held for all sufficiently small $s$, we could fix a small $s_0>0$ and iterate to obtain
+\[
+ \mu(B_{a^{-k}s_0}(x))\le a^{-k(n-1/2)}\mu(B_{s_0}(x)).
+\]
+After division by $(a^{-k}s_0)^d$, the right hand side tends to zero, contrary to \eqref{massx}.
+
+\step{4}{The kernel}
+We use \eqref{dbl} with $a=2$ to choose $s_i\downarrow0$. The measures
+\[
+ \sigma_i(E)=\frac{\mu(x+s_i E)}{\mu(B_{s_i}(x))},\qquad E\subset B_2,
+\]
+have mass at most $2^{n-1/2}$ in $B_2$. Along a subsequence they converge weakly in $B_2$ to a measure $\sigma$ satisfying
+\[
+ \sigma(\overline B_1)\ge1,\qquad \sigma(B_2)\le2^{n-1/2}.
+\]
+Differentiation at $x$ and \eqref{dbl} imply
+\[
+ \int_{B_2}|A(x+s_i X)-A(x)|\,d\sigma_i(X)
+ =\frac{\int_{B_{2s_i}(x)}|A-A(x)|\,d\mu}{\mu(B_{s_i}(x))}\longrightarrow0 .
+\]
+For $Y\in C_c^1(B_2;\R^n)$ we test $\Div(A\mu)=0$ with $s_iY((\,\cdot\,-x)/s_i)$ and divide by $\mu(B_{s_i}(x))$. We obtain
+\[
+ 0=\int_{B_2} A(x+s_i X):DY(X)\,d\sigma_i(X)
+   \longrightarrow \int_{B_2} A(x):DY(X)\,d\sigma(X).
+\]
+Thus
+$\Div(A(x)\sigma)=0$ in $B_2$. If $A(x)$ were invertible, we would have $D\sigma=0$ in distributions. On the connected ball $B_2$ this means $\sigma=c\,dx$. We would then have
+\[
+ 2^{n-1/2}\ge \sigma(B_2)=2^n\sigma(\overline B_1)\ge2^n,
+\]
+a contradiction. We now take $v$ to be a unit vector in the kernel in \eqref{pair}. For each unit $w\perp v$ we obtain $w^tAw\ge2\kappa$. Together with $A\le I_n$ this proves \eqref{sign}.
+\end{proof}
+
+\smallskip
+\noindent\textbf{The choice of a ball and a direction.}
+We return to the sequence in \eqref{lower} and apply Lemma~\ref{ranklem} on $B_{1/2}$. Since $0\in D_j$, we have
+\[
+ \mu(\overline B_{1/4})\ge\limsup_j\mu_j(\overline B_{1/4})
+ \ge\tfrac12(1/4)^d .
+\]
+We can therefore choose $x\in\overline B_{1/4}$ as in Step~3 of the proof, with \eqref{sign} at $x$. After a rotation we have $A(x)e_n=0$.
+
+Fix $0<\beta<1$. By \eqref{dbl} with $a=16$, $s=r/2$, and differentiation at $x$, we can choose $0<r<1/32$ with $\overline B_{8r}(x)\subset B_{1/2}$ such that, for $M_0=\mu(B_{r/2}(x))>0$,
+\begin{equation}\label{ball}
+ \mu(B_{8r}(x))\le 16^{n-1/2} M_0,\qquad
+ 0\le\int_{B_{8r}(x)} A_{nn}\,d\mu\le\beta M_0 .
+\end{equation}
+In fact $A_{nn}(x)=0$, and along the radii satisfying the first inequality the integral of $|A-A(x)|$ on $B_{8r}(x)$ is $o(M_0)$.
+
+We keep this $r$ fixed as $j\to\infty$. We replace $u_j$ by $u_j(x+r\,\cdot)$ and each measure $\nu_j$ in \eqref{normm} by
+\[
+ \widetilde\nu_j(E)=\frac{\nu_j(x+rE)}{M_0}.
+\]
+By \eqref{rescale} the new parameters are $\widetilde\eps_j=\eps_j/r$ and
+$\widetilde Q_j=Q_j M_0/r^d$. Both tend to zero. From now on we omit the tildes and use the same convention for the limits. The new solutions are defined on $B_8$. By \eqref{lower} we have
+\begin{equation}\label{newlow}
+ \mu_j(B_s(Y))\ge c_r s^d,\qquad c_r=\frac{r^d}{2M_0}>0
+ \qquad (Y\in D_j\cap B_7,\quad\eps_j\le s\le1).
+\end{equation}
+Indeed, the original center $x+rY$ lies in $B_{1/2}$ and the original radius $rs$ is at most $1/4$.
+
+In these coordinates we have $\mu(B_{1/2})=1$, $\mu(B_8)\le16^{n-1/2}$ and $0\le T_{nn}(B_8)\le\beta$. All three bounds concern the limiting measures. The use of a cutoff in the next section avoids any issue with mass on the boundary of a ball.
+
+
+\section{Projection of the energy and the stress}\label{project}
+
+We use coordinates $(y,t)\in\R^d\times\R$ with the last axis chosen in Section~\ref{kernel}. We denote balls in $\R^d$ by $B'_s(y)$ and put $\pi(y,t)=y$. The limiting stress in the $t$ direction has small integral on our fixed ball. We need to understand what happens when we integrate it over thin cylinders parallel to that direction. We start by describing the averages that determine the cylinders.
+
+\subsection{Projection and choice of the averaging radius.}
+We use
+\[
+ Q=B'_4\times(-4,4),\qquad
+ h_j(E)=\mu_j\big((E\times\R)\cap Q\big)\quad (E\subset\R^d).
+\]
+Since $\overline Q\subset B_8$, \eqref{ball} in the new coordinates yields
+\begin{equation}\label{unif}
+ \limsup_j\mu_j(Q)\le\mu(\overline Q)\le 16^{n-1/2}.
+\end{equation}
+In particular, all subsequent upper bounds for $h_j(\R^d)$ are independent of $\beta$ and the radius $r$ chosen in \eqref{ball}.
+
+We choose $\chi\in C_c^\infty(B_1)$ with $0\le\chi\le1$ and $\chi=1$ on $B_{1/2}$. For a measure $\sigma$, its projection satisfies $\pi_\#\sigma(E)=\sigma(\pi^{-1}(E))$. We project the energy, the normal component of the stress, and its tangential block separately. We denote their densities by $f_j$, $g_j$, and $B_j$, respectively, so that
+\begin{equation}\label{proj}
+ f_j\,dy=\pi_\#(\chi\mu_j),\quad
+ g_j\,dy=\pi_\#(\chi T_{j,nn}),\quad
+ B_j\,dy=\pi_\#\big(\chi(T_{j,ab})_{a,b\le d}\big).
+\end{equation}
+These densities exist by Fubini's theorem. For example, if $d\mu_j=m_j(y,t)\,dy\,dt$, then $f_j(y)=\int_\R\chi(y,t)m_j(y,t)\,dt$. The same formula applies to each entry of the stress. By integrating \eqref{traces} in $t$ and taking the supremum over unit vectors in the plane, we obtain
+\begin{equation}\label{plane}
+ |g_j|\le f_j,\qquad B_j^t=B_j,\qquad \|B_j\|_{\op}\le f_j .
+\end{equation}
+The choice of coordinates and \eqref{ball} imply
+\begin{equation}\label{m0}
+ \begin{aligned}
+ \int_{\R^d} f_j\,dy&=\int\chi\,d\mu_j\longrightarrow
+ m_0:=\int\chi\,d\mu\ge1,\\
+ \int_{\R^d} g_j\,dy&=\int\chi\,dT_{j,nn}\longrightarrow\int\chi\,dT_{nn}\in[0,\beta].
+ \end{aligned}
+\end{equation}
+To estimate the divergence of $B_j$, we test the stress identity with $\widetilde X(y,t)=\chi(y,t)(X(y),0)$, where $X\in C_c^1(\R^d;\R^d)$. The product rule yields
+\[
+ \begin{aligned}
+ 0&=\sum_{a,b=1}^d\int\chi\,\partial_b X_a\,dT_{j,ab}
+      +\sum_{a=1}^d\sum_{\ell=1}^n\int X_a\,\partial_\ell\chi\,dT_{j,a\ell}\\
+  &=\int_{\R^d}B_j:DX\,dy+
+     \sum_{a=1}^d\int_{\R^d} X_a\,d\pi_\#\Big(\sum_{\ell=1}^n\partial_\ell\chi\,T_{j,a\ell}\Big).
+ \end{aligned}
+\]
+By the definition of distributional divergence,
+\begin{equation}\label{divb}
+ \begin{aligned}
+ (\Div B_j)_a&=\pi_\#\Big(\sum_{\ell=1}^n\partial_\ell\chi\, T_{j,a\ell}\Big),\\
+ |\Div B_j|(\R^d)&\le C_n\|D\chi\|_\infty\mu_j(\overline B_1)\le C .
+ \end{aligned}
+\end{equation}
+This estimate uses the stress before averaging. We will return to it when we choose a test field in Section~\ref{poisson}.
+
+The measure $h_j$ includes the energy outside the support of $\chi$. We use its centered Hardy--Littlewood maximal function
+\[
+ Mh_j(y)=\sup_{s>0}\frac{h_j(B'_s(y))}{\omega_ds^d}
+\]
+to choose a radius at each point of $\R^d$. For each $s>0$, the map $y\mapsto h_j(B'_s(y))$ is lower semicontinuous by Fatou's lemma. Its normalized supremum $Mh_j$ is therefore lower semicontinuous as well. For $L>1$ we set
+\[
+ O_j=\{y:Mh_j(y)>L\},\qquad K_j=\R^d\setminus O_j.
+\]
+Thus $O_j$ is open and $K_j$ is closed. As in \eqref{proj}, the measure $h_j$ has an $L^1$ density. The weak $(1,1)$ estimate for the Hardy--Littlewood maximal function \cite[Chapter~I, Theorem~1(b)]{Stein} implies
+\begin{equation}\label{weak}
+ |O_j|\le C_d L^{-1}h_j(\R^d)\le C/L .
+\end{equation}
+In particular, $K_j$ is nonempty. We want a small constant radius on $K_j$ and a radius that grows slowly with the distance to $K_j$ elsewhere. For $0<\delta<\min\{1/10,\kappa/4\}$ we set
+\[
+ b_j=\eps_j\min\{\eps_j^{-1/2},Q_j^{-1/(2d)}\},\qquad
+ \rho_j(y)=b_j+\delta\dist(y,K_j).
+\]
+Both terms in the minimum tend to infinity since $\eps_j,Q_j\to0$. The first one bounds $b_j$ from above. The second ensures that an averaging disk over $K_j$ is small enough to detect a single transition. More precisely, we have
+\begin{equation}\label{three}
+ b_j\le\sqrt{\eps_j}\to0,\qquad
+ \eps_j/b_j\to0,\qquad Q_j(b_j/\eps_j)^d\le\sqrt{Q_j}\to0 .
+\end{equation}
+For $y\in O_j$ the open ball $B'_{\dist(y,K_j)}(y)$ is contained in $O_j$. Consequently, for every $y$,
+\[
+ b_j\le \rho_j(y)\le b_j+\delta\big(C/(\omega_d L)\big)^{1/d},\qquad
+ \Lip\rho_j\le\delta .
+\]
+We first choose $L$ large enough that the second term is smaller than $1/8$. For all sufficiently large $j$ we also have $b_j<1/8$, so $\sup\rho_j<1/4$. For each $y$ we set $\ell =\rho_j(y)$ and choose a nearest point $z_0\in K_j$. Since $|y-z_0|=(\ell -b_j)/\delta\le \ell /\delta$ and $Mh_j(z_0)\le L$, for every $a>0$ we have
+\begin{equation}\label{cyl}
+ \begin{aligned}
+ \mu_j\big((B'_{a\ell}(y)\times\R)\cap Q\big)
+ &=h_j(B'_{a\ell}(y))\le h_j(B'_{(a+1/\delta)\ell }(z_0))\\
+ &\le\omega_d(a+1/\delta)^d L\ell^d .
+ \end{aligned}
+\end{equation}
+
+We next choose a nonnegative $k\in C_c^\infty(B'_1)$ with $\int k\,dy=1$. For any integrable function $f$ on the plane, we define
+\[
+ \mathcal K_j(y,z)=\rho_j(z)^{-d}k\left(\frac{y-z}{\rho_j(z)}\right),\qquad
+ S_j f(y)=\int_{\R^d}\mathcal K_j(y,z) f(z)\,dz .
+\]
+The radius in the kernel depends on $z$, the point at which we sample $f$. This choice preserves the integral of $f$. Indeed, for fixed $z$ we have $dy=\rho_j(z)^d\,dw$ under the substitution $y=z+\rho_j(z)w$, so
+\begin{equation}\label{pres}
+ \int_{\R^d}\mathcal K_j(y,z)\,dy=1,\qquad
+ \int_{\R^d}S_jf\,dy=\int_{\R^d} f\,dz .
+\end{equation}
+The second equality follows from the first by Fubini's theorem. We apply this averaging to the functions in \eqref{proj}, entry by entry for the matrix, and set
+\[
+ F_j=S_j f_j,\qquad H_j=S_j g_j,\qquad C_j=S_j B_j .
+\]
+For fixed $y$ and $\ell =\rho_j(y)$, the condition $\mathcal K_j(y,z)\ne0$ implies $|y-z|\le\rho_j(z)$. Since $|\rho_j(z)-\ell |\le\delta|y-z|\le\delta\rho_j(z)$, we have
+\begin{equation}\label{compar}
+ \frac{\ell }{1+\delta}\le\rho_j(z)\le\frac{\ell }{1-\delta},
+ \qquad |y-z|\le2\ell .
+\end{equation}
+Since $\spt\chi\subset B_1$ and $\sup\rho_j<1/4$, all three averages are supported in $\overline B'_{5/4}\subset B'_2$. Since $0\le f_j\,dy\le h_j$, \eqref{plane}, \eqref{compar} and \eqref{cyl} imply
+\begin{equation}\label{bounded}
+ \max\{|H_j(y)|,\|C_j(y)\|_{\op}\}\le F_j(y)
+ \le C\ell^{-d}h_j(B'_{2\ell}(y))\le C(\delta)L .
+\end{equation}
+
+For each fixed $j$, the averages are smooth functions of $y$. Indeed, the lower bound $\rho_j\ge b_j>0$ allows us to differentiate the kernel in $y$ under the integral. We next estimate the same kernel as a function of $z$, where we have only one bounded derivative.
+
+For $y\in B'_2$ let $\ell=\rho_j(y)$ and $\Phi(z,t)=\mathcal K_j(y,z)\chi(z,t)$. We put $\rho=\rho_j(z)$ and $w=(y-z)/\rho$. At almost every $z$,
+\[
+ \partial_{z_a}\mathcal K_j(y,z)
+ =-\rho^{-d-1}\big[d\,k(w)\partial_a\rho+
+      Dk(w)\cdot(e_a+w\partial_a\rho)\big].
+\]
+On the supports of $k$ and its derivatives we have $|w|\le1$. By \eqref{compar}, the Lipschitz function $\Phi$ satisfies
+\[
+ |D\Phi|\le C\ell^{-d-1}\ind_{B'_{2\ell}(y)\times[-1,1]} .
+\]
+We apply \eqref{lip} and then \eqref{cyl} to obtain
+\begin{equation}\label{avgwell}
+ \begin{aligned}
+ F_j(y)&\le C_2\int_{D_j}\Phi\,dV_j+
+         C\eps_j\ell^{-d-1}h_j(B'_{2\ell}(y))\\
+ &\le C_2\int_{D_j}\Phi\,dV_j+C(\delta)L\eps_j/b_j .
+ \end{aligned}
+\end{equation}
+
+\smallskip
+\noindent\textbf{The energy on $K_j$.}
+If $y\in K_j\cap B'_2$, then $\ell=b_j$. Suppose that a transition point $P$ lies in $B'_{2b_j}(y)\times[-1,1]$. For large $j$ the ball $B_{\eps_j/4}(P)$ lies in $(B'_{3b_j}(y)\times\R)\cap Q$. Lemma~\ref{microlem} and $Mh_j(y)\le L$ imply
+\[
+ \frac{c_0\eps_j^d}{Q_j}\le\mu_j(B_{\eps_j/4}(P))
+ \le h_j(B'_{3b_j}(y))\le \omega_d 3^d L b_j^d.
+\]
+This contradicts \eqref{three} for all sufficiently large $j$, uniformly over $y\in K_j\cap B'_2$. The first term on the right of \eqref{avgwell} therefore vanishes for these $y$. By the support bound on $F_j$, we conclude that $\sup_{K_j}F_j\to0$. From \eqref{pres} and \eqref{m0} we now have
+\begin{equation}\label{concen}
+ \int_{O_j}F_j\,dy
+ =\int_{\R^d} f_j\,dy-\int_{K_j} F_j\,dy\longrightarrow m_0\ge1 .
+\end{equation}
+At this point $L$ is fixed. To contradict \eqref{concen} we need a bound on the integral over $O_j$ that improves as $L$ increases.
+
+\subsection{The normal stress in thin cylinders.}
+The normal stress has density
+\[
+ \frac{dT_{j,nn}}{dx}
+ =\frac1{Q_j}\left(\frac{W(u_j)}{\eps_j}
+   +\frac{\eps_j}{2}|D_yu_j|^2-\frac{\eps_j}{2}|\partial_tu_j|^2\right).
+\]
+The signed integral in \eqref{m0} leaves open the possibility of cancellation between its positive and negative parts. We show that the negative part of the average tends uniformly to zero. When the averaging radius tends to zero, we divide the cylinder into layers and apply Lemma~\ref{ranklem} after rescaling a single layer.
+
+\begin{lemma}\label{thin}
+For the sequence and the fixed parameters $\beta,\delta,L$ chosen above,
+\[
+ \sup_{\R^d}H_j^-\longrightarrow0,\qquad H_j^-=\max\{-H_j,0\}.
+\]
+Consequently,
+\begin{equation}\label{strongH}
+ \limsup_j\|H_j\|_1\le\beta,\qquad
+ \limsup_j\|H_j\|_2^2\le C(\delta)L\beta .
+\end{equation}
+The constant in \eqref{strongH} is independent of $\beta,r$ and $L$.
+\end{lemma}
+\begin{proof}
+\step{1}{The test functions}
+Suppose that for a subsequence there are $y_j\in B'_2$ and $\gamma>0$ with
+\[
+ H_j(y_j)=\int\Psi_j\,dT_{j,nn}<-\gamma,\qquad
+ \Psi_j(z,t)=\mathcal K_j(y_j,z)\chi(z,t).
+\]
+We set $r_j=\rho_j(y_j)$. In the coordinates $Y=(z-y_j)/r_j$, the radius and the kernel take the following rescaled forms
+\[
+ R_j(Y)=\frac{\rho_j(y_j+r_jY)}{r_j},\qquad
+ \psi_j(Y)=R_j(Y)^{-d}k(-Y/R_j(Y)).
+\]
+With this notation we have $\Psi_j(z,t)=r_j^{-d}\psi_j((z-y_j)/r_j)\chi(z,t)$. The Lipschitz bound on $\rho_j$ implies
+\[
+ R_j(0)=1,\qquad
+ |R_j(Y)-R_j(Z)|\le r_j^{-1}\delta r_j|Y-Z|=\delta|Y-Z|.
+\]
+On $\overline B'_2$ we have $1-2\delta\le R_j\le1+2\delta$. If $\psi_j(Y)\ne0$, then $|Y|\le R_j(Y)\le1+\delta|Y|$, so $|Y|\le(1-\delta)^{-1}<2$. By the Arzel\`a--Ascoli theorem, after passing to a subsequence $R_j$ converges uniformly on $\overline B'_2$. Thus $\psi_j$ converges uniformly on $\R^d$ to a nonnegative function $\psi$. We also arrange that $y_j\to y_\infty$ and $r_j\to r_\infty\ge0$.
+
+If $r_\infty>0$, then $\Psi_j$ converges uniformly to a nonnegative function $\Psi_\infty$ supported in $\spt\chi$. The masses $\mu_j(\overline B_1)$ are uniformly bounded by \eqref{unif}. Since $|T_{j,nn}|\le\mu_j$, we get
+\[
+ H_j(y_j)\longrightarrow\int\Psi_\infty\,dT_{nn}\ge0
+\]
+by \eqref{sign}, a contradiction. Thus $r_j\to0$. We also have $\eps_j/r_j\le\eps_j/b_j\to0$.
+
+\step{2}{The layers that meet the transition set}
+We choose $\eta\in C_c^\infty((-1,1))$, $\eta\ge0$, with
+$\sum_{k\in\mathbb Z}\eta(s-k)=1$. For instance, we can divide a smooth nonnegative bump positive on $[-1/2,1/2]$ by the sum of its integer translates. We put
+\[
+ I_{j,k}=\int\Psi_j(z,t)\eta(t/r_j-k)\,dT_{j,nn}(z,t).
+\]
+Since $\chi$ is supported in $B_1$, we have
+\[
+ H_j(y_j)=\sum_{|kr_j|\le1+r_j}I_{j,k}.
+\]
+Among these integers let $J_j$ consist of those $k$ for which
+\[
+ D_j\cap\big(B'_{3r_j}(y_j)\times[(k-1)r_j,(k+1)r_j]\big)\ne\varnothing .
+\]
+For each $k\in J_j$ we choose a point $P_{j,k}$ in this intersection. The balls $B_{r_j/3}(P_{j,k})$ lie in $(B'_{4r_j}(y_j)\times\R)\cap Q$ for large $j$. Their overlap is bounded by four, since the last coordinate $t$ of a point in such a ball satisfies $|t/r_j-k|\le4/3$. Since $r_j/3\ge\eps_j$ for large $j$, we obtain from \eqref{newlow} and \eqref{cyl}
+\[
+ \#J_j\,c_r(r_j/3)^d
+ \le\sum_{k\in J_j}\mu_j(B_{r_j/3}(P_{j,k}))
+ \le 4h_j(B'_{4r_j}(y_j))\le C(\delta)L r_j^d .
+\]
+Hence $\#J_j\le N_0$ for a fixed integer $N_0\ge1$. This bound may depend on $c_r$ and $L$. We will use it only while $r$ and $L$ are fixed.
+
+\step{3}{The other layers}
+Let $0\le\xi\le1$ be smooth, supported in $B'_3$ and equal to one in $B'_2$. For each of the remaining indices $k$ in the sum we use
+\[
+ \phi_{j,k}(z,t)=\xi((z-y_j)/r_j)\eta(t/r_j-k).
+\]
+The support misses $D_j$. By \eqref{compar} and $|T_{j,nn}|\le\mu_j$ we have
+\[
+ |I_{j,k}|\le Cr_j^{-d}\int\phi_{j,k}\,d\mu_j
+ \le C\eps_j^2r_j^{-d}\int |D^2\phi_{j,k}|\,d\mu_j ,
+\]
+where the last inequality follows from \eqref{well}. Each second derivative is bounded by $Cr_j^{-2}$ and the supports have bounded overlap in $t$. Summing only over the indices present in the decomposition of $H_j(y_j)$, we obtain
+\[
+ \sum_{k\notin J_j,\ |kr_j|\le1+r_j}|I_{j,k}|
+ \le C\eps_j^2r_j^{-d-2}h_j(B'_{3r_j}(y_j))
+ \le C(\delta)L(\eps_j/r_j)^2\longrightarrow0 .
+\]
+Since $H_j(y_j)<-\gamma$, for each large $j$ we can therefore choose $k_j\in J_j$ with
+\begin{equation}\label{badlayer}
+ I_{j,k_j}\le-\gamma/(2N_0).
+\end{equation}
+
+\step{4}{Rescaling one layer}
+We put $Z_j=(y_j,k_jr_j)$ and use the solutions $u_j(Z_j+r_j\,\cdot)$ with parameters $\eps_j/r_j$. Before multiplying by any cutoff, we rescale all four measures as in \eqref{rescale},
+\[
+ \widehat\nu_j(E)=r_j^{-d}\nu_j(Z_j+r_j E),\qquad
+ \nu_j=\mu_j,V_j,G_j,T_j .
+\]
+The domains contain each fixed ball for large $j$. For every fixed $a>0$ we have $B_{ar_j}(Z_j)\subset Q$ eventually. By \eqref{cyl},
+\[
+ \widehat\mu_j(B_a)\le r_j^{-d} h_j(B'_{ar_j}(y_j))
+ \le C(a,\delta)L.
+\]
+If $X$ is a transition point of the rescaled solution in $B_a$, then $Z_j+r_jX\in D_j\cap B_7$ for large $j$. For $\eps_j/r_j\le s\le1$, \eqref{newlow} yields
+\[
+ \widehat\mu_j(B_s(X))\ge r_j^{-d}c_r(r_js)^d=c_rs^d .
+\]
+Thus the rescaled measures satisfy \eqref{local} on every compact set. By Lemma~\ref{ranklem} a subsequence has a limiting stress $\widehat T$ with $\widehat T_{nn}\ge0$. Its kernel may point in any direction.
+
+Taking a further subsequence we may assume $Z_j\to Z_\infty$. The integral in \eqref{badlayer} now takes the form
+\[
+ \begin{aligned}
+ I_{j,k_j}
+ &=\int \psi_j(Y)\eta(s)\chi(Z_j+r_j(Y,s))\,d\widehat T_{j,nn}(Y,s)\\
+ &\longrightarrow \chi(Z_\infty)\int\psi(Y)\eta(s)\,d\widehat T_{nn}(Y,s)\ge0 .
+ \end{aligned}
+\]
+Indeed, the integrands converge uniformly and vanish outside a common compact set. This contradicts \eqref{badlayer}, proving the uniform bound on $H_j^-$.
+
+Finally, \eqref{pres}, \eqref{m0} and the support bound imply
+\[
+ \int_{\R^d}|H_j|\,dy=\int_{\R^d} g_j\,dy+2\int_{B'_2}H_j^-\,dy
+ \le\beta+o(1).
+\]
+Multiplication by $\|H_j\|_\infty\le C(\delta)L$ from \eqref{bounded} proves the second inequality in \eqref{strongH}.
+\end{proof}
+
+
+\section{A Poisson equation for the projected energy}\label{poisson}
+
+We complete the proof of Theorem~\ref{main}. The bounds $|O_j|\le C/L$ and $F_j\le C(\delta)L$ still allow a fixed amount of energy on $O_j$. We will use the divergence estimate \eqref{divb} to improve the bound for $\|F_j\|_2^2$ from order $L$ to order $L^{1-1/d}+\beta L$ in the limit.
+
+The use of projections for stress measures also occurs in the work of Firester and Tsiamis \cite{FT}. For estimates on matrix fields under a divergence constraint we refer to Serre \cite{Ser} and Guerra, Rai\c{t}\u{a} and Schrecker \cite{GRS}. Here we can use the particular form of the Allen--Cahn stress. The difference between $F_j I_d$ and $C_j$ is the average of a positive semidefinite matrix. Its trace allows us to use just the Laplacian on the whole plane $\R^d$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+\step{1}{The tangential derivatives}
+We use the same cutoff and average as in Section~\ref{project}. We denote the averaged potential energy by
+\[
+ P_j(y)=\int \mathcal K_j(y,z)\chi(z,t)\,dV_j(z,t).
+\]
+By \eqref{avgwell} we have, with $\kappa=1/C_2$,
+\begin{equation}\label{pot}
+ 2P_j\ge 2\kappa F_j-\sigma_j\ind_{B'_2},\qquad
+ \sigma_j=C(\delta)L\eps_j/b_j\longrightarrow0
+\end{equation}
+for fixed $L$. The cutoff and the averaging kernel are nonnegative. Thus the matrix
+\[
+ F_j(y)I_d-C_j(y)
+ =\int\mathcal K_j(y,z)\chi(z,t)\,
+      \frac{\eps_j}{Q_j}(D_z u_j)^tD_z u_j\,dz\,dt
+\]
+is positive semidefinite, where $D_z$ denotes differentiation in the first $d$ variables.
+
+To compute its trace, we use $\tr G_j=2(\mu_j-V_j)$ and $G_{j,nn}=\mu_j-T_{j,nn}$. Subtracting the last entry from the full trace and averaging, we get
+\[
+ \tr(F_j I_d-C_j)=2(F_j-P_j)-(F_j-H_j)=F_j-2P_j+H_j .
+\]
+The Hilbert--Schmidt norm of a positive semidefinite matrix is at most the sum of its eigenvalues. In view of \eqref{pot},
+\begin{equation}\label{gap}
+ |F_j I_d-C_j|\le (1-2\kappa) F_j+|H_j|+\sigma_j\ind_{B'_2}.
+\end{equation}
+The coefficient $1-2\kappa$ is strictly less than one. We will keep the constant one in the next estimate to make use of this difference.
+
+\step{2}{The Newtonian potential}
+For the rest of the proof all norms are on $\R^d$. We choose $v_j$ to be the convolution of $F_j$ with the standard radial fundamental solution of $\Delta$, so that
+\begin{equation}\label{newton}
+ \Delta v_j=F_j,\qquad \|D^2v_j\|_2=\|F_j\|_2,\qquad
+ \|\nabla v_j\|_\infty\le C(\delta)L^{1-1/d}.
+\end{equation}
+Here $F_j$ is smooth and compactly supported. For $d=1$ we take
+$v_j(y)=\frac12\int_\R |y-z|F_j(z)\,dz$. Then $v_j''=F_j$ and
+$\|v_j'\|_\infty\le\frac12\|F_j\|_1\le C$ by \eqref{unif} and \eqref{pres}.
+
+For $d\ge2$, the gradient of the fundamental solution is bounded by $C_d|y|^{1-d}$. Splitting the convolution at distance $s=L^{-1/d}$ and using \eqref{bounded}, we have
+\[
+ \begin{aligned}
+ |\nabla v_j(y)|
+ &\le C_d\|F_j\|_\infty\int_{B'_s}|z|^{1-d}\,dz
+          +C_d s^{1-d}\|F_j\|_1\\
+ &\le C(\delta)(Ls+s^{1-d})\le C(\delta)L^{1-1/d}.
+ \end{aligned}
+\]
+For the middle identity in \eqref{newton}, each $\partial_{ab}v_j$ is in $L^2$ since it is smooth and decays as $O(|y|^{-d})$ at infinity. Taking Fourier transforms of $\Delta\partial_{ab}v_j=\partial_{ab}F_j$ at $\xi\ne0$ yields
+\[
+ \widehat{\partial_{ab}v_j}(\xi)=
+ \frac{\xi_a\xi_b}{|\xi|^2}\widehat F_j(\xi).
+\]
+Plancherel's identity and $\sum_{a,b=1}^d\xi_a^2\xi_b^2=|\xi|^4$ give the asserted equality of norms. The argument includes the logarithmic fundamental solution when $d=2$.
+
+\step{3}{Testing the projected stress}
+The divergence estimate \eqref{divb} concerns $B_j$, whereas the matrix in \eqref{gap} involves $C_j=S_j B_j$. For this reason we average the test field itself. We take $\theta\in C_c^\infty(B'_2)$ equal to one on a neighborhood of $\overline B'_1$, with $0\le\theta\le1$, and set
+\[
+ X_j(z)=\theta(z)\int_{\R^d} k(w)\nabla v_j(z+\rho_j(z)w)\,dw .
+\]
+For each fixed $j$ this is a compactly supported Lipschitz field. We can use it in \eqref{divb} by mollification. The mollified fields converge uniformly, and their derivatives are bounded for fixed $j$ and converge almost everywhere to $DX_j$. Since $B_j\in L^1$, it follows that
+\begin{equation}\label{test}
+ \left|\int B_j:DX_j\,dz\right|\le|\Div B_j|(\R^d)\|X_j\|_\infty
+ \le C(\delta)L^{1-1/d}.
+\end{equation}
+
+On the support of $B_j$ we have $\theta=1$ and $D\theta=0$. At points of differentiability of $\rho_j$ the map $z\mapsto z+\rho_j(z)w$ has derivative $I_d+w\otimes\nabla\rho_j(z)$. The chain rule therefore yields
+\begin{equation}\label{avgtest}
+ \begin{aligned}
+ \int B_j:DX_j\,dz
+ &=\int C_j:D^2v_j\,dy+\mathcal R_j,\\
+ \mathcal R_j&=\iint k(w)\big(B_j(z)\nabla\rho_j(z)\big)\cdot
+       \big(D^2v_j(z+\rho_j(z)w)w\big)\,dw\,dz .
+ \end{aligned}
+\end{equation}
+Indeed, the term with $I_d$ in the derivative is
+\[
+ \int B_j(z):\left(\int k(w)D^2v_j(z+\rho_j(z)w)\,dw\right)dz
+ =\iint\mathcal K_j(y,z) B_j(z):D^2v_j(y)\,dy\,dz .
+\]
+For each fixed $z$ we changed only the variable $w$ to $y=z+\rho_j(z)w$. This also shows that the error from differentiating the radius is bounded by
+\begin{equation}\label{err}
+ \begin{aligned}
+ |\mathcal R_j|
+ &\le\delta\iint k(w)f_j(z)|D^2v_j(z+\rho_j(z)w)|\,dw\,dz\\
+ &=\delta\int F_j|D^2v_j|\,dy\le\delta\|F_j\|_2^2 .
+ \end{aligned}
+\end{equation}
+Here we used $|w|\le1$ on the support of $k$, $\|B_j\|_{\op}\le f_j$ and the exact norm identity in \eqref{newton}.
+
+\step{4}{The contradiction}
+Since $\Delta v_j=F_j$, we have
+\[
+ \|F_j\|_2^2
+ =\int C_j:D^2v_j\,dy+\int(F_j I_d-C_j):D^2v_j\,dy .
+\]
+In the first integral we insert \eqref{avgtest} and apply \eqref{test} and \eqref{err}. We use \eqref{gap} in the second integral. The Cauchy--Schwarz inequality and \eqref{newton} imply
+\[
+ \begin{aligned}
+ \|F_j\|_2^2
+ &\le C(\delta)L^{1-1/d}+\delta\|F_j\|_2^2
+       +(1-2\kappa)\|F_j\|_2^2\\
+ &\quad+\big(\|H_j\|_2+\sigma_j|B'_2|^{1/2}\big)\|F_j\|_2 .
+ \end{aligned}
+\]
+We have $2\kappa-\delta>\kappa$. Moving the two squared norms on the right to the left and applying Young's inequality to the last term, we obtain
+\[
+ \|F_j\|_2^2\le C(\delta)\big(L^{1-1/d}+\|H_j\|_2^2+\sigma_j^2\big).
+\]
+The constants here may depend on $\kappa$, which is fixed by the initial data. We first let $j\to\infty$ at fixed $\beta,\delta,L$. By \eqref{strongH} and \eqref{pot},
+\[
+ \limsup_j\|F_j\|_2^2\le C(\delta)\big(L^{1-1/d}+L\beta\big).
+\]
+Combining \eqref{concen} with \eqref{weak} now yields
+\[
+ 1\le m_0^2=\lim_j\left(\int_{O_j}F_j\,dy\right)^2
+ \le\frac{C}{L}\limsup_j\|F_j\|_2^2
+ \le C(\delta)\big(L^{-1/d}+\beta\big).
+\]
+The bound \eqref{unif} is uniform in $r$ and $\beta$. The layer count in Lemma~\ref{thin} was needed only to show $\sup H_j^-\to0$ at fixed parameters. Hence $C(\delta)$ is independent of $r,\beta,L$. We let $L\to\infty$ and then $\beta\downarrow0$. This contradiction proves \eqref{goal}.
+\end{proof}
+
+
+\section{Consequences of the clearing-out estimate}\label{conseq}
+
+We return to the energy in \eqref{ene}. To apply Theorem~\ref{main} near the boundary of an interior ball, we will need balls of radius $R/16$. When $\eps$ is close to $R$, this radius can be smaller than $\eps$. A direct estimate at the center covers the remaining scales.
+
+\begin{corollary}\label{dens}
+Let $\alpha>0$ and $0<b\le b_*$. Suppose that $u_\eps$ solves \eqref{ac} in $B_s(x)$, $|u_\eps|\le M$ there and $s\ge\alpha\eps$. There exists $c_\alpha=c(\alpha,b,n,m,W,M)>0$ such that
+\begin{equation}\label{pointlow}
+ \dist(u_\eps(x),\Sigma)\ge b
+ \quad\Longrightarrow\quad E_\eps(B_s(x))\ge c_\alpha s^{n-1}.
+\end{equation}
+In particular, if $U$ is a bounded nonconstant entire solution of $\Delta U=\nabla W(U)$, then $E_1(U;B_R(0))\ge c(U)R^{n-1}$ for all sufficiently large $R$.
+\end{corollary}
+\begin{proof}
+For $s\ge\eps$ we apply \eqref{goal}. If $\alpha\eps\le s<\eps$, then $v(X)=u_\eps(x+sX)$ satisfies
+\[
+ \Delta v=(s/\eps)^2\nabla W(v),\qquad |v|\le M\quad\text{in } B_1 .
+\]
+As in Lemma~\ref{microlem}, the interior gradient bound implies $|Dv|\le C$ in $B_{1/2}$. We take $\rho=\min\{1/4,b/(2C+2)\}$. Then $\dist(v,\Sigma)\ge b/2$ throughout $B_\rho$. The potential has a positive lower bound $w_b$ on the compact set $\{|z|\le M,\ \dist(z,\Sigma)\ge b/2\}$, so
+\[
+ E_\eps(B_s(x))\ge \frac{s^n}{\eps}\int_{B_\rho} W(v)\,dX
+ \ge \alpha\omega_n\rho^n w_b s^{n-1}.
+\]
+For a nonconstant entire solution we choose $z$ and $b>0$ with
+$b\le\min\{b_*,\dist(U(z),\Sigma)\}$. If $R\ge2(1+|z|)$, then $B_{R/2}(z)\subset B_R(0)$. We apply \eqref{pointlow} on the smaller ball with $\eps=\alpha=1$.
+\end{proof}
+
+The next argument separates the use of Theorem~\ref{main} from the estimates inside one well. We use the theorem only through Corollary~\ref{dens} to place the image of $B_{7R/8}$ near a single well. All the subsequent estimates hold whenever we already know this inclusion.
+
+\begin{proof}[Proof of Corollary~\ref{quant}]
+\step{1}{Confinement to one well}
+We use \eqref{pointlow} with $b=b_*$ and $\alpha=1/16$. We set
+\[
+ \eta_0=\min\{1,\tfrac12 16^{-d}c_{1/16}\}.
+\]
+For each $x\in B_{7R/8}$ we have $B_{R/16}(x)\subset B_{15R/16}$ and $R/16\ge\eps/16$. If $\dist(u_\eps(x),\Sigma)\ge b_*$, then
+\[
+ \Theta_R\ge R^{-d} E_\eps(B_{R/16}(x))\ge16^{-d}c_{1/16}>\eta_0 .
+\]
+Thus when $\Theta_R\le\eta_0$, connectedness and the disjointness of the $b_*$-balls about the wells imply that for some $a\in\Sigma$,
+\begin{equation}\label{onewell}
+ |u_\eps(x)-a|<b_*\qquad(x\in B_{7R/8}).
+\end{equation}
+This step uses the bound $|u_\eps|\le M$ only on $B_{15R/16}$.
+
+\step{2}{A differential inequality}
+We set $v=u_\eps-a$ and $f=|v|^2$. Since $W(a)=0$ and $\nabla W(a)=0$, Taylor's formula and \eqref{hess} imply
+\begin{align*}
+ W(a+v)&=\int_0^1(1-t)\,v^tD^2W(a+tv)v\,dt\ge\tfrac{\lambda_0}{2}f,\\
+ v\cdot\nabla W(a+v)-W(a+v)
+ &=\int_0^1 t\,v^tD^2W(a+tv)v\,dt\ge\tfrac{\lambda_0}{2}f .
+\end{align*}
+In particular $v\cdot\nabla W(a+v)\ge W(a+v)$. Differentiating componentwise and using the equation, we obtain
+\begin{equation}\label{fineq}
+ \begin{aligned}
+ \frac{\eps}{2}\Delta f
+ &=\eps|Du_\eps|^2+\eps\, v\cdot\Delta u_\eps\\
+ &=\eps|Du_\eps|^2+\eps^{-1}v\cdot\nabla W(u_\eps)\\
+ &\ge\eps|Du_\eps|^2+\eps^{-1}W(u_\eps)\ge e_\eps\ge0 .
+ \end{aligned}
+\end{equation}
+Thus $f$ is subharmonic in $B_{7R/8}$. For every measurable $U\subset B_{7R/8}$,
+\begin{equation}\label{fint}
+ \int_U f\,dx\le\frac2{\lambda_0}\int_U W(u_\eps)\,dx
+ \le\frac{2\eps}{\lambda_0}E_\eps(U).
+\end{equation}
+
+\step{3}{The pointwise estimate}
+If $x\in B_{3R/4}$, then $B_{R/16}(x)\subset B_{13R/16}$. By the mean value inequality for $f$ and \eqref{fint}, we have
+\begin{equation}\label{meanq}
+ \begin{aligned}
+ f(x)&\le\frac{16^n}{\omega_n R^n}\int_{B_{R/16}(x)} f\,dx\\
+ &\le\frac{2\cdot16^n}{\lambda_0\omega_n}
+           \frac{\eps}{R^n}E_\eps(B_{13R/16})
+ \le C\frac{\eps}{R}\Theta_R .
+ \end{aligned}
+\end{equation}
+We take the supremum over $B_{3R/4}$ and then the square root to obtain the first estimate in \eqref{power}. The factor $\sqrt{\eps/R}$ comes from the factor $\eps$ in \eqref{fint} and the factor $R^{-n}$ in the mean value inequality, since $E_\eps(B_R)=R^{n-1}\Theta_R$.
+
+\step{4}{Energy on two concentric balls}
+For $5R/8\le r<s\le7R/8$, we choose a smooth function $0\le\psi\le1$ equal to one on $(-\infty,0]$ and zero on $[3/4,\infty)$. The function $\chi(x)=\psi((|x-x_0|-r)/(s-r))$ equals one on $B_r$ and has compact support in $B_s$. On the support of its derivatives, $t=|x-x_0|\ge r\ge s-r$, so
+\[
+ |\Delta\chi|\le\frac{\|\psi''\|_\infty}{(s-r)^2}
+   +\frac{(n-1)\|\psi'\|_\infty}{t(s-r)}
+ \le\frac{C_n}{(s-r)^2}.
+\]
+By \eqref{fineq}, two integrations by parts and \eqref{fint}, we obtain
+\begin{equation}\label{decq}
+ \begin{aligned}
+ E_\eps(B_r)
+ &\le\int_{B_s}\chi e_\eps\,dx
+ \le\frac{\eps}{2}\int_{B_s}\chi\Delta f\,dx
+ =\frac{\eps}{2}\int_{B_s}f\Delta\chi\,dx\\
+ &\le\frac{C_n\eps}{2(s-r)^2}\int_{B_s}f\,dx
+ \le C_0'\left(\frac{\eps}{s-r}\right)^2 E_\eps(B_s).
+ \end{aligned}
+\end{equation}
+For $r=5R/8$ and $s=7R/8$ we have $s-r=R/4$, so \eqref{decq} proves the second estimate in \eqref{power}.
+
+\step{5}{Iteration at a fixed step size}
+We choose $K\ge1$ such that $C_0'/K^2\le1/2$ and set
+\[
+ N_0=\left\lfloor\frac{R}{16K\eps}\right\rfloor,\qquad
+ r_i=\frac{13R}{16}+iK\eps\quad(0\le i\le N_0).
+\]
+Since $r_{N_0}\le7R/8$, we can apply \eqref{decq} on successive balls. For every $i<N_0$ we have $E_\eps(B_{r_i})\le E_\eps(B_{r_{i+1}})/2$. It follows that
+\begin{equation}\label{iterq}
+ \begin{aligned}
+ E_\eps(B_{13R/16})&\le 2^{-N_0}E_\eps(B_{7R/8})\\
+ &\le 2\exp\left(-\frac{\log 2}{16K}\frac R\eps\right) E_\eps(B_R).
+ \end{aligned}
+\end{equation}
+The last inequality follows from $N_0\ge R/(16K\eps)-1$ and holds even if $N_0=0$. Since $B_{5R/8}\subset B_{13R/16}$, we already have the exponential energy bound. We insert \eqref{iterq} in the second line of \eqref{meanq} and take the square root. Both bounds in \eqref{qexp} hold with $c=(\log 2)/(32K)$.
+\end{proof}
+
+We have used the bound on $u_\eps$ only in the interior of $B_R$.
+If $W$ grows in the radial direction as in Bethuel \cite[(1.4)]{B}, the energy controls this interior bound.
+We can therefore drop the prescribed constant $M$ in both Theorem~\ref{main} and Corollary~\ref{quant}.
+On the unit ball we recover in every dimension the powers in Bethuel's planar estimates \cite[Theorem~1.11]{B}.
+\begin{corollary}\label{growthW}
+Suppose that there exist $\alpha_\infty,R_\infty>0$ such that
+\begin{equation}\label{radial}
+ z\cdot\nabla W(z)\ge\alpha_\infty|z|^2
+ \qquad (|z|>R_\infty).
+\end{equation}
+Then Theorem~\ref{main} and Corollary~\ref{quant} hold without the assumption $|u_\eps|\le M$. The constants depend only on $n,m,W$ and the constants in \eqref{radial}, with the additional dependence on $b$ in Theorem~\ref{main}. In particular, if $0<\eps\le1$ and $E=E_\eps(B_1)$ is sufficiently small, some $a\in\Sigma$ satisfies
+\begin{equation}\label{beth}
+ \sup_{B_{3/4}}|u_\eps-a|\le C E^{1/6},\qquad
+ E_\eps(B_{5/8})\le C\eps E .
+\end{equation}
+\end{corollary}
+\begin{proof}
+For a unit vector $\nu\in\R^m$ and $t>R_\infty$, we have by \eqref{radial}
+\[
+ \frac{d}{dt}W(t\nu)=t^{-1}(t\nu)\cdot\nabla W(t\nu)\ge\alpha_\infty t .
+\]
+We integrate from $R_\infty$ to $|z|$ whenever $|z|>R_\infty$. Since $W\ge0$, for every $z$ we have
+\[
+ (|z|^2-R_\infty^2)_+\le 2W(z)/\alpha_\infty .
+\]
+We set $h=|u_\eps|^2-R_\infty^2$. On $\{h>0\}$ we have
+\[
+ \Delta h=2|Du_\eps|^2+2\eps^{-2}u_\eps\cdot\nabla W(u_\eps)\ge0 .
+\]
+Thus $h_+$ is subharmonic. Indeed, if $\beta$ is smooth, convex and nondecreasing with $\beta=0$ on $(-\infty,0]$, then $\Delta\beta(h)=\beta''(h)|\nabla h|^2+\beta'(h)\Delta h\ge0$. We approximate the positive part locally uniformly by such functions. The mean value inequality on $B_{R/16}(x)$ for $x\in B_{15R/16}$ now yields
+\[
+ \sup_{B_{15R/16}}h_+
+ \le \frac{C_n}{R^n}\int_{B_R}h_+\,dx
+ \le \frac{2C_n}{\alpha_\infty}\,\frac{\eps}{R}\Theta_R.
+\]
+If $\Theta_R\le1$, we may take $M_*=(R_\infty^2+2C_n/\alpha_\infty)^{1/2}$ as a uniform bound on $B_{15R/16}$. The proof of Corollary~\ref{quant} with $M=M_*$ yields \eqref{power} and \eqref{qexp}. If we lower the threshold to $\min\{\eta_0,b^2/(4C^2)\}$, then \eqref{power} bounds $|u_\eps-a|$ by $b/2$ on $B_{R/2}(x_0)$. This proves \eqref{goal} as well.
+
+Finally, for $R=1$, $0\le E\le1$ and $0<\eps\le1$, we have
+\[
+ (\eps E)^{1/2}= \eps^{1/2}E^{1/3}E^{1/6}\le E^{1/6},
+ \qquad \eps^2 E\le\eps E .
+\]
+The bounds in \eqref{beth} follow at once.
+\end{proof}
+
+When $n=2$, the powers and the radii in \eqref{beth} agree with those of Bethuel \cite[(1.58) and (1.59)]{B}. The stronger estimates follow from convexity as soon as \eqref{onewell} holds. In higher dimensions the main difficulty is to reach \eqref{onewell} from small energy alone.
+
+We finish with a consequence for a sequence $\eps_j\downarrow0$. Let $u_j$ solve \eqref{ac} in $\Omega$ with $\eps=\eps_j$ and assume
+\begin{equation}\label{compact}
+ \sup_j\big(\|u_j\|_{L^\infty(U)}+E_{\eps_j}(u_j;U)\big)<\infty
+ \qquad\text{for each }U\Subset\Omega .
+\end{equation}
+After passing to a subsequence we have $e_{\eps_j}(u_j)\,dx\weak\mu$ in $\Omega$. We set $S=\spt\mu$ relative to $\Omega$, and for $0<b\le b_*$ we put
+\[
+ D_j(b)=\{x\in\Omega:\dist(u_j(x),\Sigma)\ge b\}.
+\]
+
+A transition point forces energy on every larger interior ball. Conversely, a ball free of transition points has its image near a single well, so the energy of a smaller ball tends to zero. These two observations identify the limit of the transition sets directly from the energy. In the plane, Bethuel \cite[Theorem~1.14]{B} proved that small limiting energy divided by the radius forces the limiting measure to vanish on the concentric half disk.
+
+\begin{corollary}\label{limit}
+Under \eqref{compact}, $D_j(b)$ converges locally to $S$ for each $0<b\le b_*$. More precisely, for each compact $K\subset\Omega$ and each $\rho>0$, all sufficiently large $j$ satisfy
+\[
+ D_j(b)\cap K\subset\{x:\dist(x,S)<\rho\},\quad
+ S\cap K\subset\{x:\dist(x,D_j(b))<\rho\}.
+\]
+There are $c_K,s_K>0$ such that
+\begin{equation}\label{support}
+ \mu(B_s(x))\ge c_Ks^{n-1}\qquad(x\in S\cap K,\quad 0<s<s_K).
+\end{equation}
+In particular $\HH^{n-1}(S\cap K)<\infty$, and $\dist(u_j,\Sigma)$ tends to zero locally uniformly in $\Omega\setminus S$.
+\end{corollary}
+\begin{proof}
+We may decrease $\rho$ so that the closed $2\rho$-neighborhood of $K$ lies in an open set $U\Subset\Omega$. We use the bound from \eqref{compact} on $U$. If the first inclusion fails along a subsequence, we find $x_j\in D_j(b)\cap K$ with $\dist(x_j,S)\ge\rho$. After passing to a further subsequence we have $x_j\to x\in K$. By \eqref{pointlow},
+\[
+ \mu(\overline B_{\rho/2}(x))\ge
+ \limsup_j E_{\eps_j}(u_j;B_{\rho/4}(x_j))\ge c_1(\rho/4)^d>0 .
+\]
+This contradicts $\dist(x,S)\ge\rho$.
+
+If the second inclusion fails, we can choose $x_j\in S\cap K$ converging to $x\in S\cap K$ with $B_\rho(x_j)\cap D_j(b)=\varnothing$. For large $j$, the image of $B_{\rho/2}(x)$ lies in a single $b$-ball about a well. The well may depend on $j$. Applying \eqref{decq} with outer radius $R=\rho/2$, $r=5R/8$ and $s=7R/8$, we obtain
+\[
+ E_{\eps_j}(u_j;B_{5R/8}(x))\le C(\eps_j/R)^2 E_{\eps_j}(u_j;U)\longrightarrow0 .
+\]
+Thus $\mu(B_{5R/8}(x))=0$, contrary to $x\in S$.
+
+For $x\in S\cap K$ and small $s>0$, the second inclusion with $\rho=s/4$ and $b=b_*$ supplies a point $y_j\in D_j(b_*)\cap B_{s/4}(x)$ for all sufficiently large $j$. Applying \eqref{pointlow} in $B_{s/4}(y_j)$ and passing to the limit on $\overline B_{s/2}(x)$ proves \eqref{support}. Finally, we choose a maximal disjoint family of balls of radius $s$ centered on $S\cap K$. Its cardinality is at most $\mu(U)/(c_Ks^d)$ by \eqref{support}, and balls with twice the radius cover $S\cap K$. Letting $s\downarrow0$ proves local finiteness of $\HH^d$. The first inclusion for arbitrarily small $b$ proves the last assertion.
+\end{proof}
+
+\begin{thebibliography}{99}
+
+\bibitem{AS}
+\textsc{A. Adimurthi and P. Sternberg},
+\emph{Local minimizers in 3d of vector Allen--Cahn with a quadruple junction},
+Calc. Var. Partial Differential Equations \textbf{65} (2026), Article 84.
+% https://doi.org/10.1007/s00526-026-03252-1
+
+\bibitem{Alik}
+\textsc{N. D. Alikakos},
+\emph{Some basic facts on the system $\Delta u-W_u(u)=0$},
+Proc. Amer. Math. Soc. \textbf{139} (2011), 153--162.
+% https://doi.org/10.1090/S0002-9939-2010-10453-7
+
+\bibitem{ABC}
+\textsc{N. D. Alikakos, S. I. Betel\'u and X. Chen},
+\emph{Explicit stationary solutions in multiple well dynamics and non-uniqueness of interfacial energy densities},
+European J. Appl. Math. \textbf{17} (2006), 525--556.
+% https://doi.org/10.1017/S095679250600667X
+
+\bibitem{AF}
+\textsc{N. D. Alikakos and G. Fusco},
+\emph{Density estimates for vector minimizers and applications},
+Discrete Contin. Dyn. Syst. \textbf{35} (2015), 5631--5663.
+% https://doi.org/10.3934/dcds.2015.35.5631
+
+\bibitem{AG}
+\textsc{N. D. Alikakos and Z. Geng},
+\emph{On the triple junction problem without symmetry hypotheses},
+Arch. Ration. Mech. Anal. \textbf{248} (2024), Article 24.
+% https://doi.org/10.1007/s00205-024-01966-0
+
+\bibitem{A}
+\textsc{A. Arroyo-Rabasa, G. De Philippis, J. Hirsch and F. Rindler},
+\emph{Dimensional estimates and rectifiability for measures satisfying linear PDE constraints},
+Geom. Funct. Anal. \textbf{29} (2019), 639--658.
+% https://doi.org/10.1007/s00039-019-00497-1
+
+\bibitem{Bal}
+\textsc{S. Baldo},
+\emph{Minimal interface criterion for phase transitions in mixtures of Cahn--Hilliard fluids},
+Ann. Inst. H. Poincar\'e C \textbf{7} (1990), 67--90.
+% https://numdam.org/item/AIHPC_1990__7_2_67_0/
+
+\bibitem{B}
+\textsc{F. Bethuel},
+\emph{Asymptotics for 2-dimensional vectorial Allen--Cahn systems},
+Acta Math. \textbf{234} (2025), 189--314.
+% https://doi.org/10.4310/ACTA.2025.v234.n2.a1
+
+\bibitem{BGS}
+\textsc{L. Bronsard, C. Gui and M. Schatzman},
+\emph{A three-layered minimizer in $\mathbb{R}^2$ for a variational problem with a symmetric three-well potential},
+Comm. Pure Appl. Math. \textbf{49} (1996), 677--715.
+% https://experts.mcmaster.ca/scholarly-works/1975849
+
+\bibitem{CC}
+\textsc{L. A. Caffarelli and A. C\'ordoba},
+\emph{Uniform convergence of a singular perturbation problem},
+Comm. Pure Appl. Math. \textbf{48} (1995), 1--12.
+% https://doi.org/10.1002/cpa.3160480101
+
+\bibitem{DFWW}
+\textsc{Z. Dai, H. Fu, H. Wang and W. Wang},
+\emph{Boundary asymptotics for two-dimensional vectorial Allen--Cahn systems},
+arXiv:2609.00739, 2026.
+% https://arxiv.org/abs/2609.00739
+
+\bibitem{DPR}
+\textsc{G. De Philippis and F. Rindler},
+\emph{On the structure of $\mathcal A$-free measures and applications},
+Ann. of Math. (2) \textbf{184} (2016), 1017--1039.
+% https://annals.math.princeton.edu/2016/184-3/p10
+
+\bibitem{FT}
+\textsc{B. Firester and R. Tsiamis},
+\emph{The anisotropic Michael--Simon inequality},
+arXiv:2608.31164, 2026.
+% https://arxiv.org/abs/2608.31164
+
+\bibitem{Geng}
+\textsc{Z. Geng},
+\emph{Rigidity results for a triple junction solution of the Allen--Cahn system},
+SIAM J. Math. Anal. \textbf{57} (2025), 5570--5597.
+% https://doi.org/10.1137/25M1736815
+
+\bibitem{GT}
+\textsc{D. Gilbarg and N. S. Trudinger},
+\emph{Elliptic partial differential equations of second order},
+Classics in Mathematics, Springer, Berlin, 2001.
+% https://doi.org/10.1007/978-3-642-61798-0
+
+\bibitem{GRS}
+\textsc{A. Guerra, B. Rai\c{t}\u{a} and M. Schrecker},
+\emph{Compensation phenomena for concentration effects via nonlinear elliptic estimates},
+Ars Inven. Anal. (2024), Paper 1, 56 pp.
+% https://doi.org/10.15781/7187-xq59
+
+\bibitem{HT}
+\textsc{J. E. Hutchinson and Y. Tonegawa},
+\emph{Convergence of phase interfaces in the van der Waals--Cahn--Hilliard theory},
+Calc. Var. Partial Differential Equations \textbf{10} (2000), 49--84.
+% https://doi.org/10.1007/PL00013453
+
+\bibitem{Mattila}
+\textsc{P. Mattila},
+\emph{Geometry of sets and measures in Euclidean spaces: Fractals and rectifiability},
+Cambridge Studies in Advanced Mathematics, vol. 44, Cambridge University Press, Cambridge, 1995.
+% https://doi.org/10.1017/CBO9780511623813
+
+\bibitem{MG}
+\textsc{L. Modica},
+\emph{A gradient bound and a Liouville theorem for nonlinear Poisson equations},
+Comm. Pure Appl. Math. \textbf{38} (1985), 679--684.
+% https://doi.org/10.1002/cpa.3160380515
+
+\bibitem{MI}
+\textsc{L. Modica},
+\emph{The gradient theory of phase transitions and the minimal interface criterion},
+Arch. Ration. Mech. Anal. \textbf{98} (1987), 123--142.
+% https://doi.org/10.1007/BF00251230
+
+\bibitem{MonSan}
+\textsc{A. Monteil and F. Santambrogio},
+\emph{Metric methods for heteroclinic connections},
+Math. Methods Appl. Sci. \textbf{41} (2018), 1019--1024.
+% https://doi.org/10.1002/mma.4072
+
+\bibitem{SS}
+\textsc{\'E. Sandier and P. Sternberg},
+\emph{Allen--Cahn solutions with triple junction structure at infinity},
+Comm. Pure Appl. Math. \textbf{77} (2024), 4163--4211.
+% https://doi.org/10.1002/cpa.22204
+
+\bibitem{Sav}
+\textsc{O. Savin},
+\emph{Regularity of flat level sets in phase transitions},
+Ann. of Math. (2) \textbf{169} (2009), 41--78.
+% https://doi.org/10.4007/annals.2009.169.41
+
+\bibitem{Ser}
+\textsc{D. Serre},
+\emph{Divergence-free positive symmetric tensors and fluid dynamics},
+Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{35} (2018), 1209--1234.
+% https://doi.org/10.1016/j.anihpc.2017.11.002
+
+\bibitem{Smy}
+\textsc{P. Smyrnelis},
+\emph{Gradient estimates for semilinear elliptic systems and other related results},
+Proc. Roy. Soc. Edinburgh Sect. A \textbf{145} (2015), 1313--1330.
+% https://doi.org/10.1017/S0308210515000347
+
+\bibitem{Sou}
+\textsc{C. Sourdis},
+\emph{On the growth of the energy of entire solutions to the vector Allen--Cahn equation},
+Commun. Pure Appl. Anal. \textbf{14} (2015), 577--584.
+% https://doi.org/10.3934/cpaa.2015.14.577
+
+\bibitem{Stein}
+\textsc{E. M. Stein},
+\emph{Singular integrals and differentiability properties of functions},
+Princeton Mathematical Series, vol.~30, Princeton University Press, Princeton, NJ, 1970.
+% https://www.jstor.org/stable/j.ctt1bpmb07
+
+\bibitem{Ste}
+\textsc{P. Sternberg},
+\emph{The effect of a singular perturbation on nonconvex variational problems},
+Arch. Ration. Mech. Anal. \textbf{101} (1988), 209--260.
+% https://doi.org/10.1007/BF00253122
+
+\bibitem{TS}
+\textsc{Y. Tonegawa},
+\emph{On stable critical points for a singular perturbation problem},
+Comm. Anal. Geom. \textbf{13} (2005), 439--459.
+% https://intlpress.com/site/pub/files/_fulltext/journals/cag/2005/0013/0002/CAG-2005-0013-0002-a007.pdf
+
+\bibitem{TW}
+\textsc{Y. Tonegawa and N. Wickramasekera},
+\emph{Stable phase interfaces in the van der Waals--Cahn--Hilliard theory},
+J. Reine Angew. Math. \textbf{668} (2012), 191--210.
+% https://doi.org/10.1515/CRELLE.2011.134
+
+\bibitem{W}
+\textsc{K. Wang},
+\emph{A new proof of Savin's theorem on Allen--Cahn equations},
+J. Eur. Math. Soc. \textbf{19} (2017), 2997--3051.
+% https://doi.org/10.4171/JEMS/734
+
+\bibitem{ZS}
+\textsc{A. Zuniga and P. Sternberg},
+\emph{On the heteroclinic connection problem for multi-well gradient systems},
+J. Differential Equations \textbf{261} (2016), 3987--4007.
+% https://doi.org/10.1016/j.jde.2016.06.010
+
+\end{thebibliography}
+
+\end{document}
+
